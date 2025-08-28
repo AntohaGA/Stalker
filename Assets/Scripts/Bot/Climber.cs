@@ -4,7 +4,7 @@ public class Climber
 {
     private const float OffsetOriginLowerRay = 0.3f;
     private const float StepHeight = 0.3f;
-    private const float StepForce = 3f;
+    private const float StepForce = 2f;
     private const float RayDistance = OffsetOriginLowerRay;
 
     public Vector3 GetStepOffset(Vector3 currentPosition, Vector3 moveDirection)
