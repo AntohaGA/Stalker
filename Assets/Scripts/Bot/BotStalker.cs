@@ -4,8 +4,8 @@ using UnityEngine;
 public class BotStalker : MonoBehaviour
 {
     [SerializeField] private Transform _playerTransform;
-    [SerializeField] private float _followSpeed = 3f;
-    [SerializeField] private float _stoppingDistance = 3f;
+    [SerializeField] private float _followSpeed;
+    [SerializeField] private float _stoppingDistance;
 
     private Rigidbody _rigidbody;
     private Climber _climber;

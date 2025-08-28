@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMover : MonoBehaviour
 {
-    [SerializeField] private float _speed = 6.0f;
+    [SerializeField] private float _speed;
 
     private CharacterController _playerController;
     private PlayerInput _inputHandler;
