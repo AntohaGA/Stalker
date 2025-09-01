@@ -4,33 +4,31 @@ public class Climber
 {
     private const float OffsetOriginLowerRay = 0.3f;
     private const float StepHeight = 0.3f;
-    private const float StepForceUp = 0.2f;
-    private const float StepForceDown = -0.2f;
-    private const float RayDistance = OffsetOriginLowerRay;
+    private const float StepForce = 0.5f;
+    private const float RayDistance = 0.5f;
 
     public Vector3 GetStepOffset(Vector3 currentPosition, Vector3 moveDirection)
     {
-        Vector3 lowerRayOrigin = currentPosition + Vector3.down * OffsetOriginLowerRay;
+        Vector3 originLowerRay = currentPosition + Vector3.down * OffsetOriginLowerRay;
 
-        if (Physics.Raycast(lowerRayOrigin, moveDirection, RayDistance))
+        if (Physics.Raycast(originLowerRay, moveDirection, RayDistance))
         {
-            Vector3 upperRayOrigin = currentPosition + Vector3.up * StepHeight;
+            Vector3 originUpperRay = currentPosition + Vector3.up * StepHeight;
 
-            if (!Physics.Raycast(upperRayOrigin, moveDirection, RayDistance))
+            if (Physics.Raycast(originUpperRay, moveDirection, RayDistance) == false)
             {
-                return Vector3.up * StepForceUp;
+                return Vector3.up * StepForce;
             }
         }
         else
         {
-            Vector3 downRayOrigin = currentPosition + Vector3.down * (OffsetOriginLowerRay + 0.1f);
-            Vector3 downDirection = (moveDirection + Vector3.down).normalized;
+          /*  Vector3 downDirection = (moveDirection + Vector3.down).normalized;
 
-            if (!Physics.Raycast(downRayOrigin, moveDirection, RayDistance) &&
-                Physics.Raycast(downRayOrigin, Vector3.down, RayDistance + 0.2f))
+            if (Physics.Raycast(originLowerRay, moveDirection, RayDistance) == false &&
+                                                                    Physics.Raycast(originLowerRay, Vector3.down, RayDistance))
             {
-                return Vector3.up * StepForceDown;
-            }
+             //   return Vector3.down * StepForce;
+            }*/
         }
 
         return Vector3.zero;

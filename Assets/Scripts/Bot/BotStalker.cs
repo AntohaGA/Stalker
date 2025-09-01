@@ -33,11 +33,10 @@ public class BotStalker : MonoBehaviour
             Vector3 moveDirection = direction.normalized;
             Vector3 stepOffset = _climber.GetStepOffset(transform.position, moveDirection);
 
-            if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out RaycastHit hitInfo, 1f))
+            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hitInfo, 1f))
             {
                 Vector3 groundNormal = hitInfo.normal;
                 Vector3 projectedMoveDir = Vector3.ProjectOnPlane(moveDirection, groundNormal).normalized;
-
                 Vector3 moveVector = projectedMoveDir * _followSpeed * Time.fixedDeltaTime + stepOffset;
 
                 _rigidbody.MovePosition(_rigidbody.position + moveVector);
