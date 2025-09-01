@@ -25,9 +25,6 @@ public class PlayerMover : MonoBehaviour
     {
         Vector3 moveInput = _inputHandler.GetMoveInput();
         moveInput *= _speed * Time.deltaTime;
-
         _playerController.Move(moveInput + _physicsHandler.GetDownVelocity());
-
-        Debug.DrawLine(transform.position, transform.position + Vector3.up * 2, Color.red);
     }
 }

@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class PlayerPhysics
 {
-    private const float MaxFallSpeed = -2f;
-    private const float DownForce = -0.1f;
-    private const float Gravity = -5f;
+    private const float MaxFallSpeed = -1.5f;
+    private const float Gravity = -0.1f;
 
     private CharacterController characterController;
     private float _downVelocity;
@@ -18,7 +17,7 @@ public class PlayerPhysics
     {
         if (characterController.isGrounded && _downVelocity < 0)
         {
-            _downVelocity = DownForce;
+            _downVelocity = Gravity;
         }
         else
         {

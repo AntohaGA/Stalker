@@ -9,6 +9,8 @@ public class BotStalker : MonoBehaviour
 
     private Rigidbody _rigidbody;
     private Climber _climber;
+    private bool _isGrounded;
+    private float _gravityForce = 10f;
 
     private void Awake()
     {
@@ -16,49 +18,43 @@ public class BotStalker : MonoBehaviour
         _climber = new Climber();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         FollowPlayer();
+        _isGrounded = IsGrounded();
     }
 
     private void FollowPlayer()
     {
         Vector3 direction = _playerTransform.position - transform.position;
-        direction.y = 0;
-        float distance = direction.magnitude;
 
-        if (distance > _stoppingDistance)
+        if (direction.magnitude > _stoppingDistance && _isGrounded)
         {
             Vector3 moveDirection = direction.normalized;
             Vector3 stepOffset = _climber.GetStepOffset(transform.position, moveDirection);
 
-            // Получаем нормаль поверхности под ботом
-            Ray ray = new Ray(transform.position, Vector3.down);
-
-            if (Physics.Raycast(ray, out RaycastHit hitInfo, 1f))
+            if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out RaycastHit hitInfo, 1f))
             {
                 Vector3 groundNormal = hitInfo.normal;
-
-                // Проецируем движение на плоскость поверхности, чтобы учитывать наклон
                 Vector3 projectedMoveDir = Vector3.ProjectOnPlane(moveDirection, groundNormal).normalized;
 
-                Vector3 moveVector = (projectedMoveDir + stepOffset).normalized * _followSpeed * Time.deltaTime;
+                Vector3 moveVector = projectedMoveDir * _followSpeed * Time.fixedDeltaTime + stepOffset;
+
                 _rigidbody.MovePosition(_rigidbody.position + moveVector);
 
-                Debug.DrawLine(_rigidbody.position, _rigidbody.position + moveVector * 5, Color.red);
-            }
-            else
-            {
-                // Если поверхность не найдена, двигаемся просто вперед
-                Vector3 moveVector = (moveDirection + stepOffset).normalized * _followSpeed * Time.deltaTime;
-                _rigidbody.MovePosition(_rigidbody.position + moveVector);
-
-                Debug.DrawLine(_rigidbody.position, _rigidbody.position + moveVector * 5, Color.yellow);
+                Debug.DrawLine(_rigidbody.position, _rigidbody.position + moveVector * 10, Color.red);
             }
         }
         else
         {
-            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.linearVelocity = Vector3.down * _gravityForce;
         }
+    }
+
+    private bool IsGrounded()
+    {
+        float rayDistance = 1f;
+
+        return Physics.Raycast(transform.position, Vector3.down, rayDistance);
     }
 }
