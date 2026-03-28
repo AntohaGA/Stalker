@@ -21,7 +21,7 @@ public class PlayerPhysics
         }
         else
         {
-            _downVelocity += Gravity * Time.deltaTime;
+            _downVelocity += Gravity * Time.fixedDeltaTime;
 
             if (_downVelocity < MaxFallSpeed)
                 _downVelocity = MaxFallSpeed;
